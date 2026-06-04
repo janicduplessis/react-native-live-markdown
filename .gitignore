@@ -82,3 +82,6 @@ lib/
 
 # jest
 coverage/
+
+# packed tarball (npm pack build artifact)
+*.tgz

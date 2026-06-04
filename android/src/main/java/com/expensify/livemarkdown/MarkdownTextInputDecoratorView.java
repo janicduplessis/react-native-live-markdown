@@ -7,6 +7,8 @@ import android.text.TextWatcher;
 
 import android.view.View;
 
+import androidx.core.view.ViewCompat;
+
 import com.facebook.react.bridge.ReactContext;
 import com.facebook.react.views.textinput.ReactEditText;
 import com.facebook.react.views.view.ReactViewGroup;
@@ -39,6 +41,10 @@ public class MarkdownTextInputDecoratorView extends ReactViewGroup {
       mReactEditText = (ReactEditText) child;
       mTextWatcher = new MarkdownTextWatcher(mMarkdownUtils);
       mReactEditText.addTextChangedListener(mTextWatcher);
+      ViewCompat.setOnReceiveContentListener(
+          mReactEditText,
+          MarkdownImagePasteReceiver.MIME_TYPES,
+          new MarkdownImagePasteReceiver(this, (ReactContext) getContext()));
       applyNewStyles();
     }
   }
@@ -48,6 +54,7 @@ public class MarkdownTextInputDecoratorView extends ReactViewGroup {
     super.onDetachedFromWindow();
     if (mReactEditText != null) {
       mReactEditText.removeTextChangedListener(mTextWatcher);
+      ViewCompat.setOnReceiveContentListener(mReactEditText, null, null);
       mReactEditText = null;
       mTextWatcher = null;
       mMarkdownUtils = null;

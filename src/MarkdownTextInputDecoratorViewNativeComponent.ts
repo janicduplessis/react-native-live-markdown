@@ -1,7 +1,7 @@
 import {codegenNativeComponent} from 'react-native';
 import type {ColorValue, ViewProps} from 'react-native';
 
-import type {Float, Int32} from 'react-native/Libraries/Types/CodegenTypes';
+import type {Double, Float, Int32, DirectEventHandler} from 'react-native/Libraries/Types/CodegenTypes';
 
 interface CodeBlockStyle {
   fontFamily: string;
@@ -97,9 +97,19 @@ interface MarkdownStyle {
   };
 }
 
+type OnPasteImagesEvent = {
+  images: {
+    uri: string;
+    type: string;
+    width: Double;
+    height: Double;
+  }[];
+};
+
 interface NativeProps extends ViewProps {
   markdownStyle: MarkdownStyle;
   parserId: Int32;
+  onPasteImages?: DirectEventHandler<OnPasteImagesEvent>;
 }
 
 export default codegenNativeComponent<NativeProps>('MarkdownTextInputDecoratorView', {

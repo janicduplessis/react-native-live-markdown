@@ -1,11 +1,16 @@
 package com.expensify.livemarkdown;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
 import com.facebook.react.bridge.ReadableMap;
+import com.facebook.react.common.MapBuilder;
 import com.facebook.react.module.annotations.ReactModule;
 import com.facebook.react.uimanager.ThemedReactContext;
 import com.facebook.react.uimanager.annotations.ReactProp;
+
+import java.util.HashMap;
+import java.util.Map;
 
 @ReactModule(name = MarkdownTextInputDecoratorViewManager.NAME)
 public class MarkdownTextInputDecoratorViewManager extends MarkdownTextInputDecoratorViewManagerSpec<MarkdownTextInputDecoratorView> {
@@ -33,5 +38,18 @@ public class MarkdownTextInputDecoratorViewManager extends MarkdownTextInputDeco
   @ReactProp(name = "parserId")
   public void setParserId(@NonNull MarkdownTextInputDecoratorView view, int parserId) {
     view.setParserId(parserId);
+  }
+
+  @Nullable
+  @Override
+  public Map<String, Object> getExportedCustomDirectEventTypeConstants() {
+    Map<String, Object> export = super.getExportedCustomDirectEventTypeConstants();
+    if (export == null) {
+      export = new HashMap<>();
+    }
+    export.put(
+        OnPasteImagesEvent.EVENT_NAME,
+        MapBuilder.of("registrationName", OnPasteImagesEvent.EVENT_NAME));
+    return export;
   }
 }

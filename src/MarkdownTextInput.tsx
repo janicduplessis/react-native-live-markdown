@@ -1,6 +1,6 @@
 import {StyleSheet, TextInput, processColor} from 'react-native';
 import React from 'react';
-import type {TextInputProps} from 'react-native';
+import type {NativeSyntheticEvent, TextInputProps} from 'react-native';
 import {createSerializable, createWorkletRuntime} from 'react-native-worklets';
 import type {SerializableRef, WorkletFunction, WorkletRuntime} from 'react-native-worklets';
 import MarkdownTextInputDecoratorViewNativeComponent from './MarkdownTextInputDecoratorViewNativeComponent';
@@ -57,10 +57,22 @@ function unregisterParser(parserId: number) {
   global.jsi_unregisterMarkdownWorklet(parserId);
 }
 
+type PastedImage = {
+  uri: string;
+  type: string;
+  width: number;
+  height: number;
+};
+
+type OnPasteImagesEvent = {
+  images: PastedImage[];
+};
+
 interface MarkdownTextInputProps extends TextInputProps, InlineImagesInputProps {
   markdownStyle?: PartialMarkdownStyle;
   formatSelection?: (text: string, selectionStart: number, selectionEnd: number, formatCommand: string) => FormatSelectionResult;
   parser: (value: string) => MarkdownRange[];
+  onPasteImages?: (event: NativeSyntheticEvent<OnPasteImagesEvent>) => void;
 }
 
 type FormatSelectionResult = {
@@ -117,6 +129,7 @@ const MarkdownTextInput = React.forwardRef<MarkdownTextInput, MarkdownTextInputP
       style={styles.displayContents}
       markdownStyle={markdownStyle}
       parserId={parserId}
+      onPasteImages={props.onPasteImages}
     >
       <TextInput
         {...props}

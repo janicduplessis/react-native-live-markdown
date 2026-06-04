@@ -1,4 +1,5 @@
 #import <react/debug/react_native_assert.h>
+#import <react/renderer/components/RNLiveMarkdownSpec/EventEmitters.h>
 #import <react/renderer/components/RNLiveMarkdownSpec/Props.h>
 #import <React/RCTFabricComponentsPlugins.h>
 #import <React/RCTUITextField.h>
@@ -15,6 +16,7 @@
 #import <RNLiveMarkdown/MarkdownTextStorageDelegate.h>
 #import <RNLiveMarkdown/RCTMarkdownStyle.h>
 #import <RNLiveMarkdown/RCTTextInput+AdaptiveImageGlyph.h>
+#import <RNLiveMarkdown/RCTTextInput+LiveMarkdownPaste.h>
 
 #import <objc/runtime.h>
 
@@ -89,6 +91,8 @@ using namespace facebook::react;
     // Enable TextField AdaptiveImageGlyph support for iOS 18.0+
     [self enableAdaptiveImageGlyphSupport:_textField];
 
+    [self installPasteImagesHandler:_textField];
+
     _markdownTextFieldObserver = [[MarkdownTextFieldObserver alloc] initWithTextField:_textField markdownUtils:_markdownUtils];
 
     // register observers for future edits
@@ -122,6 +126,8 @@ using namespace facebook::react;
 
     // Enable TextView AdaptiveImageGlyph support for iOS 18.0+
     [self enableAdaptiveImageGlyphSupport:_textView];
+
+    [self installPasteImagesHandler:_textView];
 
     // register delegate for future edits
     react_native_assert(_textView.textStorage.delegate == nil);
@@ -178,6 +184,32 @@ using namespace facebook::react;
   }
 }
 
+- (void)installPasteImagesHandler:(UIView *)textInputView {
+  __weak MarkdownTextInputDecoratorComponentView *weakSelf = self;
+  [textInputView setLiveMarkdownPasteImagesHandler:^(NSArray<NSDictionary *> *images) {
+    [weakSelf emitPasteImages:images];
+  }];
+}
+
+- (void)emitPasteImages:(NSArray<NSDictionary *> *)images {
+  if (_eventEmitter == nullptr) {
+    return;
+  }
+  auto eventEmitter =
+      std::static_pointer_cast<const facebook::react::MarkdownTextInputDecoratorViewEventEmitter>(_eventEmitter);
+  std::vector<facebook::react::MarkdownTextInputDecoratorViewEventEmitter::OnPasteImagesImages> imagesVector;
+  imagesVector.reserve(images.count);
+  for (NSDictionary *image in images) {
+    imagesVector.push_back({
+        .uri = std::string([image[@"uri"] UTF8String]),
+        .type = std::string([image[@"type"] UTF8String]),
+        .width = [image[@"width"] doubleValue],
+        .height = [image[@"height"] doubleValue],
+    });
+  }
+  eventEmitter->onPasteImages({.images = imagesVector});
+}
+
 - (void)removeTextInputObservers
 {
   react_native_assert(_observersAdded && "MarkdownTextInputDecoratorComponentView tried to remove TextInput observers while they were detached");
@@ -193,6 +225,7 @@ using namespace facebook::react;
     _markdownBackedTextInputDelegate = nil;
     [_textView removeObserver:_markdownTextViewObserver forKeyPath:@"defaultTextAttributes" context:NULL];
     [self disableAdaptiveImageGlyphSupport:_textView];
+    [_textView setLiveMarkdownPasteImagesHandler:nil];
     _markdownTextViewObserver = nil;
     _markdownTextStorageDelegate = nil;
     _textView.textStorage.delegate = nil;
@@ -205,6 +238,7 @@ using namespace facebook::react;
     [_textField removeObserver:_markdownTextFieldObserver forKeyPath:@"text" context:NULL];
     [_textField removeObserver:_markdownTextFieldObserver forKeyPath:@"attributedText" context:NULL];
     [self disableAdaptiveImageGlyphSupport:_textField];
+    [_textField setLiveMarkdownPasteImagesHandler:nil];
     _markdownTextFieldObserver = nil;
     _textField = nil;
   }
