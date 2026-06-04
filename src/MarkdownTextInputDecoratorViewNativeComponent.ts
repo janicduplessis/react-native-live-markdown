@@ -31,6 +31,21 @@ interface MarkdownStyle {
   h1: {
     fontSize: Float;
   };
+  h2: {
+    fontSize: Float;
+  };
+  h3: {
+    fontSize: Float;
+  };
+  h4: {
+    fontSize: Float;
+  };
+  h5: {
+    fontSize: Float;
+  };
+  h6: {
+    fontSize: Float;
+  };
   blockquote: {
     borderColor: ColorValue;
     borderWidth: Float;

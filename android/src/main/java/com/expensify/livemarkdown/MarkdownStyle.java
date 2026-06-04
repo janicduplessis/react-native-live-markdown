@@ -21,6 +21,16 @@ public class MarkdownStyle {
 
   private final float mH1FontSize;
 
+  private final float mH2FontSize;
+
+  private final float mH3FontSize;
+
+  private final float mH4FontSize;
+
+  private final float mH5FontSize;
+
+  private final float mH6FontSize;
+
   @NonNull
   private final String mEmojiFontFamily;
 
@@ -87,6 +97,11 @@ public class MarkdownStyle {
     mSyntaxColor = parseColor(map, "syntax", "color", context);
     mLinkColor = parseColor(map, "link", "color", context);
     mH1FontSize = parseFloat(map, "h1", "fontSize");
+    mH2FontSize = parseFloat(map, "h2", "fontSize");
+    mH3FontSize = parseFloat(map, "h3", "fontSize");
+    mH4FontSize = parseFloat(map, "h4", "fontSize");
+    mH5FontSize = parseFloat(map, "h5", "fontSize");
+    mH6FontSize = parseFloat(map, "h6", "fontSize");
     mEmojiFontSize = parseFloat(map, "emoji", "fontSize");
     mEmojiFontFamily = parseString(map, "emoji", "fontFamily");
     mBlockquoteBorderColor = parseColor(map, "blockquote", "borderColor", context);
@@ -151,6 +166,26 @@ public class MarkdownStyle {
 
   public float getH1FontSize() {
     return mH1FontSize;
+  }
+
+  public float getH2FontSize() {
+    return mH2FontSize;
+  }
+
+  public float getH3FontSize() {
+    return mH3FontSize;
+  }
+
+  public float getH4FontSize() {
+    return mH4FontSize;
+  }
+
+  public float getH5FontSize() {
+    return mH5FontSize;
+  }
+
+  public float getH6FontSize() {
+    return mH6FontSize;
   }
 
   public float getEmojiFontSize() {

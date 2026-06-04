@@ -171,6 +171,21 @@ function parseTreeToTextAndRanges(tree: StackItem): [string, MarkdownRange[]] {
       } else if (node.tag === '<h1>') {
         appendSyntax('# ');
         addChildrenWithStyle(node, 'h1');
+      } else if (node.tag === '<h2>') {
+        appendSyntax('## ');
+        addChildrenWithStyle(node, 'h2');
+      } else if (node.tag === '<h3>') {
+        appendSyntax('### ');
+        addChildrenWithStyle(node, 'h3');
+      } else if (node.tag === '<h4>') {
+        appendSyntax('#### ');
+        addChildrenWithStyle(node, 'h4');
+      } else if (node.tag === '<h5>') {
+        appendSyntax('##### ');
+        addChildrenWithStyle(node, 'h5');
+      } else if (node.tag === '<h6>') {
+        appendSyntax('###### ');
+        addChildrenWithStyle(node, 'h6');
       } else if (node.tag === '<br />') {
         text += '\n';
       } else if (node.tag.startsWith('<pre')) {

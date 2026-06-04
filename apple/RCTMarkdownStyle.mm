@@ -12,6 +12,11 @@
     _linkColor = RCTUIColorFromSharedColor(style.link.color);
 
     _h1FontSize = style.h1.fontSize;
+    _h2FontSize = style.h2.fontSize;
+    _h3FontSize = style.h3.fontSize;
+    _h4FontSize = style.h4.fontSize;
+    _h5FontSize = style.h5.fontSize;
+    _h6FontSize = style.h6.fontSize;
 
     _emojiFontSize = style.emoji.fontSize;
     _emojiFontFamily = RCTNSStringFromString(style.emoji.fontFamily);

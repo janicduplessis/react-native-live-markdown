@@ -8,6 +8,11 @@ function getTagPriority(tag: string) {
     case 'blockquote':
       return 2;
     case 'h1':
+    case 'h2':
+    case 'h3':
+    case 'h4':
+    case 'h5':
+    case 'h6':
       return 1;
     case 'emoji':
       return -1;

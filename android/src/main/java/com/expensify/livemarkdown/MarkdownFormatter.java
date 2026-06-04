@@ -115,6 +115,21 @@ public class MarkdownFormatter {
         // NOTE: size span must be set after line height span to avoid height jumps
         setSpan(ssb, new MarkdownFontSizeSpan(markdownStyle.getH1FontSize()), start, end);
         break;
+      case "h2":
+        applyHeadingSpans(ssb, start, end, markdownStyle.getH2FontSize());
+        break;
+      case "h3":
+        applyHeadingSpans(ssb, start, end, markdownStyle.getH3FontSize());
+        break;
+      case "h4":
+        applyHeadingSpans(ssb, start, end, markdownStyle.getH4FontSize());
+        break;
+      case "h5":
+        applyHeadingSpans(ssb, start, end, markdownStyle.getH5FontSize());
+        break;
+      case "h6":
+        applyHeadingSpans(ssb, start, end, markdownStyle.getH6FontSize());
+        break;
       case "blockquote":
         MarkdownBlockquoteSpan span = new MarkdownBlockquoteSpan(
           markdownStyle.getBlockquoteBorderColor(),
@@ -129,5 +144,16 @@ public class MarkdownFormatter {
 
   private void setSpan(@NonNull SpannableStringBuilder ssb, @NonNull MarkdownSpan span, int start, int end) {
     ssb.setSpan(span, start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+  }
+
+  private void applyHeadingSpans(@NonNull SpannableStringBuilder ssb, int start, int end, float fontSize) {
+    setSpan(ssb, new MarkdownBoldSpan(), start, end);
+    CustomLineHeightSpan[] spans = ssb.getSpans(0, ssb.length(), CustomLineHeightSpan.class);
+    if (spans.length >= 1) {
+      int lineHeight = spans[0].getLineHeight();
+      setSpan(ssb, new MarkdownLineHeightSpan(lineHeight * 1.5f), start, end);
+    }
+    // NOTE: size span must be set after line height span to avoid height jumps
+    setSpan(ssb, new MarkdownFontSizeSpan(fontSize), start, end);
   }
 }
